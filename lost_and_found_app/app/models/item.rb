@@ -8,9 +8,11 @@ class Item < ApplicationRecord
   enum :status, {available: 0, claim_pending: 1, claimed: 2}
 
   validates :title, presence: true
+  validates :description, presence: true
   validates :facility_id, presence: true
   validates :category, presence: true
   validates :status, presence: true
+  validates :date_found, presence: true
   #validate for custom-method
   validate :status_must_be_available_when_created, on: :create
   validate :valid_photo

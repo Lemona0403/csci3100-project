@@ -9,6 +9,8 @@ class Claim < ApplicationRecord
   validates :item_id, presence: true
   validates :facility_id, presence: true
   validates :status, presence: true
+  validates :contact_info, presence:true
+  validates :message, presence:true
   validate :status_must_be_pending_when_create, on: :create
 
   scope :search, ->(query) {

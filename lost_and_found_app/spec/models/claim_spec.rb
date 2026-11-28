@@ -18,7 +18,7 @@ RSpec.describe Claim, type: :model do
     expect {
       ActiveRecord::Base.transaction do
         Claim.create!(item: item, user: user, facility: item.facility,
-                      status: :pending, contact_info: "12345678")
+                      status: :pending, contact_info: "12345678", message: "x")
         item.submit_claim!
       end
     }.to raise_error("error")

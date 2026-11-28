@@ -5,5 +5,6 @@ FactoryBot.define do
     facility { item.facility }
     status { :pending }
     contact_info { "12345678" }
+    message {"x"}
   end
 end
