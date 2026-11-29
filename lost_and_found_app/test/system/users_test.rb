@@ -46,6 +46,18 @@ class UsersTest < ApplicationSystemTestCase
 
     assert_link "Edit this user"
     assert_button "Destroy this user"
+    assert_no_link "Back to users"
+  end
+
+  test "back from user edit returns to account settings" do
+    sign_in_as(@user)
+    visit edit_user_path(@user)
+
+    click_link "Back to account settings"
+
+    assert_current_path user_path(@user)
+    assert_text @user.email
+    assert_no_text "Admin access only."
   end
 
   test "should create user" do
@@ -65,6 +77,8 @@ class UsersTest < ApplicationSystemTestCase
     sign_in_as(@user)
     visit user_url(@user)
     click_on "Edit this user", match: :first
+
+    assert_no_link "Show this user"
 
     fill_in "Password", with: "NewPassword123!"
     fill_in "Name", with: "Updated Test User"
