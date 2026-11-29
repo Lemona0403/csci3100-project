@@ -14,19 +14,6 @@
   </div>
 
   <div class="field">
-    <%= f.label :role %>
-    <%= f.select :role,
-        User.roles.keys.map { |role| [role.humanize, role] },
-        { include_blank: "Select role" },
-        { required: true } %>
-  </div>
-
-  <div class="field">
-    <%= f.label :facility_id, "Facility" %>
-    <%= f.collection_select :facility_id, Facility.order(:name), :id, :name,
-        { include_blank: "Select facility" } %>
-  </div>
-  <div class="field">
     <p><%= f.label :password %></p>
     <% if @minimum_password_length %>
       <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
