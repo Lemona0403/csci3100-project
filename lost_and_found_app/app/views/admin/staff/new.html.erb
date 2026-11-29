@@ -1,0 +1,50 @@
+<h1>Create staff</h1>
+
+<%= form_with model: @user, url: admin_staff_index_path do |f| %>
+  <% if @user.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <p><%= f.label :email %></p>
+    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  </div>
+  
+  <div class="field">
+    <%= f.label :name %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password %></p>
+    <% if @minimum_password_length %>
+      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+    <% end %>
+    <p><em>Use at least three: uppercase letters, lowercase letters, numbers, and symbols.</em></p>
+    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password_confirmation %></p>
+    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="field">
+    <%= f.label :facility_id, "Facility" %>
+    <%= f.collection_select :facility_id, @facilities, :id, :name,
+          { include_blank: "Select facility" } %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create staff" %>
+  </div>
+
+<% end %>

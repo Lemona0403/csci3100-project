@@ -1,4 +1,12 @@
-<h1><%= current_user.staff? ? "Facility claims" : "My claims" %></h1>
+<h1>
+  <%= if current_user.admin? 
+        "All claims" 
+      elsif current_user.staff? 
+        "Facility claims"
+      else
+      "My claims" 
+      end %>
+</h1>
 
 <%= form_with url: claims_path, method: :get do |form| %>
   <div>

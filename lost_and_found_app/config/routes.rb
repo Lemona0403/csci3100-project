@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   get 'home/index'
   devise_for :users
+  namespace :admin do
+    resources :staff, only: %i[new create index]
+  end
   resources :items do
     resources :claims, only: %i[new create]
   end
