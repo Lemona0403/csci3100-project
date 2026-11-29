@@ -32,6 +32,14 @@ class UsersTest < ApplicationSystemTestCase
     assert_text "Signed in as #{@user.name}"
   end
 
+  test "account information and navigation actions are in separate rows" do
+    sign_in_as(users(:staff))
+
+    assert_selector "header nav > .nav-account-info"
+    assert_selector "header nav > .nav-actions"
+    assert_text "Facility: #{users(:staff).facility.name}"
+  end
+
   test "admin cannot see user edit or destroy buttons" do
     sign_in_as(users(:admin))
     visit user_url(users(:admin))

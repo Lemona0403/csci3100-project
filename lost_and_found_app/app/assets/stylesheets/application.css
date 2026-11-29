@@ -70,13 +70,29 @@
 
  header nav {
    display: flex;
+   flex-direction: column;
    max-width: 1200px;
-   min-height: 4.5rem;
+   align-items: stretch;
+   gap: 0.25rem;
+   margin: 0 auto;
+   padding: 0.75rem 1.25rem;
+ }
+
+ header nav .nav-account-info,
+ header nav .nav-actions {
+   display: flex;
    align-items: center;
    flex-wrap: wrap;
    gap: 0.5rem;
-   margin: 0 auto;
-   padding: 0.75rem 1.25rem;
+ }
+
+ header nav .nav-account-info {
+   min-height: 1.75rem;
+   padding: 0 0.5rem;
+ }
+
+ header nav .nav-actions {
+   min-height: 2.75rem;
  }
 
  header nav a {
@@ -93,12 +109,12 @@
    color: var(--color-white);
  }
 
- header nav > span {
+ header nav .nav-account-info > span {
    color: rgb(255 255 255 / 88%);
    padding: 0.35rem 0.5rem;
  }
 
- header nav form {
+ header nav .nav-actions form {
    margin: 0 0 0 auto;
  }
 
@@ -392,15 +408,15 @@
 
  @media (max-width: 640px) {
    header nav {
-     gap: 0.25rem;
      padding: 0.65rem 0.75rem;
    }
 
-   header nav > span {
-     flex-basis: 100%;
+   header nav .nav-account-info,
+   header nav .nav-actions {
+     gap: 0.25rem;
    }
 
-   header nav form {
+   header nav .nav-actions form {
      margin-left: 0;
    }
 
