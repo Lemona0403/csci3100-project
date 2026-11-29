@@ -28,9 +28,10 @@ class ItemsTest < ApplicationSystemTestCase
 
     fill_in "Title", with: "System test item"
     fill_in "Description", with: "Created by a system test"
+    assert_field "Category"
     find("#item_category").select("Water bottle")
-    fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
-    assert_field "Date found", placeholder: "YYYY-MM-DD HH:MM"
+    fill_in "Date found (YYYY-MM-DD HH:MM)", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
+    assert_field "Date found (YYYY-MM-DD HH:MM)", placeholder: "YYYY-MM-DD HH:MM"
     assert_text "No image selected"
     assert_text "Accepted formats: JPEG, PNG, and WebP. Maximum file size: 5 MB."
 
@@ -55,7 +56,7 @@ class ItemsTest < ApplicationSystemTestCase
     click_on "Edit this item", match: :first
 
     find("#item_category").select(@item.category.humanize)
-    fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
+    fill_in "Date found (YYYY-MM-DD HH:MM)", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
     fill_in "Description", with: @item.description
     fill_in "Title", with: "Updated system test item"
     click_on "Update Item"

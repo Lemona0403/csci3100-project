@@ -22,6 +22,7 @@
   </div>
 
   <div>
+    <%= form.label :category, "Category", style: "display: block" %>
     <%= form.select :category, 
            Item.categories.keys.map { |category| [category.humanize, category] }, 
            { include_blank: "Select a category" }, 
@@ -29,7 +30,7 @@
   </div>
 
   <div>
-    <%= form.label :date_found, style: "display: block" %>
+    <%= form.label :date_found, "Date found (YYYY-MM-DD HH:MM)", style: "display: block" %>
     <%= form.text_field :date_found,
                         value: item.date_found&.strftime("%Y-%m-%d %H:%M"),
                         placeholder: "YYYY-MM-DD HH:MM" %>
