@@ -15,6 +15,12 @@ class ApplicationController < ActionController::Base
     redirect_to root_path, alert: "Staff access only." unless current_user&.staff? || current_user&.admin?
   end
 
+  def require_same_user
+    return if current_user&.admin?
+    return if current_user&.id == params[:id].to_i
+    redirect_to root_path, alert: "You cannot edit other users' info"
+  end
+
   def parse_filter_date(value)
     return if value.blank?
     return unless value.is_a?(String) && value.match?(/\A\d{4}-\d{2}-\d{2}\z/)

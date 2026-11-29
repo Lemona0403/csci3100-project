@@ -2,6 +2,7 @@ class UsersController < ApplicationController
   before_action :set_user, only: %i[ show edit update destroy ]
   before_action :require_login, only: %i[show edit update destroy]
   before_action :require_admin, only: %i[ index ]
+  before_action :require_same_user, only: %i[ show edit update destroy ]
 
   # GET /users or /users.json
   def index
@@ -14,7 +15,7 @@ class UsersController < ApplicationController
 
   # GET /users/new
   def new
-    @user = User.new
+    redirect_to users_path
   end
 
   # GET /users/1/edit
@@ -51,10 +52,14 @@ class UsersController < ApplicationController
 
   # DELETE /users/1 or /users/1.json
   def destroy
+    if current_user.admin?
+      redirect_to @user, alert: "Admin account cannot be destroyed"
+      return
+    end
     @user.destroy!
 
     respond_to do |format|
-      format.html { redirect_to users_path, notice: "User was successfully destroyed.", status: :see_other }
+      format.html { redirect_to root_path, notice: "User was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
