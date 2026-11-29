@@ -18,3 +18,9 @@ staff:
   name: Test Staff
   role: 1
   facility: test_items
+
+admin:
+  email: admin@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  name: Test Admin
+  role: 2
