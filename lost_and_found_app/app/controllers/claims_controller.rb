@@ -9,7 +9,9 @@ class ClaimsController < ApplicationController
 
   # GET /claims or /claims.json
   def index
-    if current_user.staff?
+    if current_user.admin?
+      @claims = Claim.all
+    elsif current_user.staff?
       @claims = Claim.where(facility_id: current_user.facility_id)
     else
       @claims = Claim.where(user_id: current_user.id) 
@@ -220,7 +222,9 @@ class ClaimsController < ApplicationController
     end
 
     def can_view_claim?(claim)
-      if current_user.staff? && claim.facility_id == current_user.facility_id
+      if current_user.admin?
+        return true
+      elsif current_user.staff? && claim.facility_id == current_user.facility_id
         return true
       elsif current_user.general? && claim.user_id == current_user.id
         return true

@@ -28,6 +28,15 @@ end
 
 puts "Created #{Facility.count} facilities"
 
+admin = User.find_or_initialize_by(email: "admin@example.com")
+admin.name = "admin"
+admin.role = :admin
+admin.facility_id = nil    
+admin.password = "ABCabc123!@#"   
+admin.save!
+
+puts "Created #{User.admin.count} admin"
+
 staff_data = [
   { email: "staff.ulib@example.com", 
     name: "ULib Staff", 

@@ -9,7 +9,13 @@ class ItemsController < ApplicationController
 
   # GET /items or /items.json
   def index
-    if current_user.staff?
+    if current_user.admin?
+      @items = Item.all
+                   .search(params[:query])
+                   .by_facility(params[:facility_id])
+                   .by_category(params[:category])
+                   .by_status(params[:status])
+    elsif current_user.staff?
       #staff can search and sort by category & status
       @items = Item.where(facility_id: current_user.facility_id)
                    .search(params[:query])

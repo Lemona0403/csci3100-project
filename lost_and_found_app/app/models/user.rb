@@ -7,14 +7,15 @@ class User < ApplicationRecord
   has_many :claims, dependent: :destroy
   has_many :items, through: :claims
 
-  enum :role, {general: 0, staff: 1}, default: :general
+  enum :role, {general: 0, staff: 1, admin: 2}, default: :general
   #ensure staff have facility_id, general users have no facility_id
   validates :name, presence: true
   validates :name, length: { maximum: 50 }
   validates :name, uniqueness: { case_sensitive: true }, on: :create
   validates :facility_id, presence: true, if: :staff?
-  validates :facility_id, absence: true, if: :general?
+  validates :facility_id, absence: true, if: -> { general? || admin? }
   validate :password_has_three_character_types, if: -> { password.present? }
+  validate :only_one_admin, if: :admin?
 
   def unauthenticated_message
     message = super
@@ -40,5 +41,10 @@ class User < ApplicationRecord
     return if character_types.count(true) >= 3
 
     errors.add(:password, "must include at least three of uppercase letters, lowercase letters, numbers, and symbols")
+  end
+
+  def only_one_admin
+    return unless User.admin.where.not(id: id).exists?
+    errors.add(:role, "there should not be more than one admin.")
   end
 end

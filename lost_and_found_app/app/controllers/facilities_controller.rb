@@ -1,5 +1,6 @@
 class FacilitiesController < ApplicationController
   before_action :set_facility, only: %i[ show edit update destroy ]
+  before_action :require_admin
 
   # GET /facilities or /facilities.json
   def index

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_28_072346) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_29_030622) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -91,8 +91,9 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_28_072346) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["facility_id"], name: "index_users_on_facility_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role"], name: "index_users_on_role", unique: true, where: "role = 2"
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
-    t.check_constraint "(role = 1 AND facility_id IS NOT NULL) OR (role = 0 AND facility_id IS NULL)", name: "role_check_for_user"
+    t.check_constraint "(role = 2 AND facility_id IS NULL) OR (role = 1 AND facility_id IS NOT NULL) OR (role = 0 AND facility_id IS NULL)"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

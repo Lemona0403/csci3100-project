@@ -7,8 +7,12 @@ class ApplicationController < ActionController::Base
     authenticate_user!
   end
 
+  def require_admin
+    redirect_to root_path, alert: "Admin access only." unless current_user&.admin?
+  end
+
   def require_staff
-    redirect_to root_path, alert: "Staff access only." unless current_user&.staff?
+    redirect_to root_path, alert: "Staff access only." unless current_user&.staff? || current_user&.admin?
   end
 
   def parse_filter_date(value)
@@ -21,12 +25,12 @@ class ApplicationController < ActionController::Base
   end
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: %i[name role facility_id])
-    devise_parameter_sanitizer.permit(:account_update, keys: %i[name role facility_id])
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[name])
+    devise_parameter_sanitizer.permit(:account_update, keys: %i[name])
   end
 
   def ensure_same_facility(record)
-    unless current_user&.staff? && record&.facility_id == current_user.facility_id
+    unless (current_user&.staff? && record&.facility_id == current_user.facility_id) || current_user&.admin?
       redirect_to root_path, alert: "You can only manage records at your facility."
     end
   end
