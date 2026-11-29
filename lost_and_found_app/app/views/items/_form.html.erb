@@ -42,6 +42,7 @@
                         data: { action: "change->photo-preview#preview" } %>
     <%= form.label :photo, "Choose image", class: "file-upload-button" %>
     <span class="photo-file-name" data-photo-preview-target="filename">No image selected</span>
+    <p class="form-help">Accepted formats: JPEG, PNG, and WebP. Maximum file size: 5 MB.</p>
 
     <% if item.photo.attached? %>
       <p>Current photo</p>

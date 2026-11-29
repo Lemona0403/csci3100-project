@@ -32,6 +32,7 @@ class ItemsTest < ApplicationSystemTestCase
     fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
     assert_field "Date found", placeholder: "YYYY-MM-DD HH:MM"
     assert_text "No image selected"
+    assert_text "Accepted formats: JPEG, PNG, and WebP. Maximum file size: 5 MB."
 
     Tempfile.create(["system-test-photo", ".png"]) do |photo|
       photo.binmode

@@ -241,6 +241,12 @@
    overflow-wrap: anywhere;
  }
 
+ .form-help {
+   margin: 0.35rem 0;
+   color: var(--color-muted);
+   font-size: 0.9rem;
+ }
+
  button,
  input[type="submit"] {
    min-height: 2.75rem;
