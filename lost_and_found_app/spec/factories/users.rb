@@ -11,5 +11,9 @@ FactoryBot.define do
       role { :staff }
       association :facility
     end
+    trait :admin do
+      role { :admin }
+      facility_id { nil }
+    end
   end
 end

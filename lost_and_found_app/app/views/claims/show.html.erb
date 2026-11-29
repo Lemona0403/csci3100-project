@@ -6,7 +6,7 @@
 <div>
   <%= link_to "Back to claims", claims_path %>
 
-  <% if current_user.staff? && @claim.pending? %>
+  <% if !current_user.general? && @claim.pending? %>
     <%= button_to "Approve claim", claim_path(@claim), method: :patch,
                   params: { claim: { status: "approved" } } %>
     <%= button_to "Reject claim", claim_path(@claim), method: :patch,
