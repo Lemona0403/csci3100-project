@@ -6,6 +6,7 @@ class UsersTest < ApplicationSystemTestCase
   end
 
   test "visiting the index" do
+    sign_in_as(users(:admin))
     visit users_url
     assert_selector "h1", text: "Users"
   end
@@ -31,21 +32,37 @@ class UsersTest < ApplicationSystemTestCase
     assert_text "Signed in as #{@user.name}"
   end
 
+  test "admin cannot see user edit or destroy buttons" do
+    sign_in_as(users(:admin))
+    visit user_url(users(:admin))
+
+    assert_no_link "Edit this user"
+    assert_no_button "Destroy this user"
+  end
+
+  test "non-admin can see user edit and destroy buttons" do
+    sign_in_as(@user)
+    visit user_url(@user)
+
+    assert_link "Edit this user"
+    assert_button "Destroy this user"
+  end
+
   test "should create user" do
     visit new_user_registration_url
 
     fill_in "Email", with: "system-created@example.com"
     fill_in "Name", with: "System Created User"
-    select "General", from: "Role"
     fill_in "Password", with: "Password123!"
     fill_in "Password confirmation", with: "Password123!"
     click_button "Sign up"
 
     assert_text "Signed in as System Created User"
+    assert_equal "general", User.find_by!(email: "system-created@example.com").role
   end
 
   test "should update User" do
-    sign_in_as(users(:staff))
+    sign_in_as(@user)
     visit user_url(@user)
     click_on "Edit this user", match: :first
 
@@ -53,11 +70,13 @@ class UsersTest < ApplicationSystemTestCase
     fill_in "Name", with: "Updated Test User"
     click_on "Update User"
 
-    assert_text "User was successfully updated"
+    assert_text "You need to sign in or sign up before continuing."
+    assert_equal "Updated Test User", @user.reload.name
+    assert @user.valid_password?("NewPassword123!")
   end
 
   test "should destroy User" do
-    sign_in_as(users(:staff))
+    sign_in_as(@user)
     visit user_url(@user)
     click_button "Destroy this user"
 
