@@ -22,12 +22,12 @@
 
   <div>
     <%= form.label :date_from, "Found from" %>
-    <%= form.date_field :date_from, value: params[:date_from] %>
+    <%= form.text_field :date_from, value: params[:date_from], placeholder: "YYYY-MM-DD" %>
   </div>
 
   <div>
     <%= form.label :date_to, "Found to" %>
-    <%= form.date_field :date_to, value: params[:date_to] %>
+    <%= form.text_field :date_to, value: params[:date_to], placeholder: "YYYY-MM-DD" %>
   </div>
 
   <% if current_user.staff? %>

@@ -30,12 +30,12 @@
 
   <div>
     <%= form.label :submitted_from, "Submitted from" %>
-    <%= form.date_field :submitted_from, value: params[:submitted_from] %>
+    <%= form.text_field :submitted_from, value: params[:submitted_from], placeholder: "YYYY-MM-DD" %>
   </div>
 
   <div>
     <%= form.label :submitted_to, "Submitted to" %>
-    <%= form.date_field :submitted_to, value: params[:submitted_to] %>
+    <%= form.text_field :submitted_to, value: params[:submitted_to], placeholder: "YYYY-MM-DD" %>
   </div>
 
   <%= form.submit "Search" %>

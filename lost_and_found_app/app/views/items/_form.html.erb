@@ -30,14 +30,18 @@
 
   <div>
     <%= form.label :date_found, style: "display: block" %>
-    <%= form.datetime_field :date_found %>
+    <%= form.text_field :date_found,
+                        value: item.date_found&.strftime("%Y-%m-%d %H:%M"),
+                        placeholder: "YYYY-MM-DD HH:MM" %>
   </div>
 
   <div data-controller="photo-preview">
-    <%= form.label :photo, style: "display: block" %>
     <%= form.file_field :photo,
                         accept: "image/jpeg,image/png,image/webp",
+                        class: "visually-hidden-file-input",
                         data: { action: "change->photo-preview#preview" } %>
+    <%= form.label :photo, "Choose image", class: "file-upload-button" %>
+    <span class="photo-file-name" data-photo-preview-target="filename">No image selected</span>
 
     <% if item.photo.attached? %>
       <p>Current photo</p>

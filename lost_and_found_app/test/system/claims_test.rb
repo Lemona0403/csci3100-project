@@ -11,6 +11,14 @@ class ClaimsTest < ApplicationSystemTestCase
     assert_selector "h1", text: "My claims"
   end
 
+  test "date filters display an English date format" do
+    sign_in_as(users(:one))
+    visit claims_url
+
+    assert_field "Submitted from", placeholder: "YYYY-MM-DD"
+    assert_field "Submitted to", placeholder: "YYYY-MM-DD"
+  end
+
   test "should create claim" do
     sign_in_as(users(:one))
     item = Item.create!(

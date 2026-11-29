@@ -13,6 +13,14 @@ class ItemsTest < ApplicationSystemTestCase
     assert_selector "h1", text: "Items"
   end
 
+  test "date filters display an English date format" do
+    sign_in_as(users(:staff))
+    visit items_url
+
+    assert_field "Found from", placeholder: "YYYY-MM-DD"
+    assert_field "Found to", placeholder: "YYYY-MM-DD"
+  end
+
   test "should create item" do
     sign_in_as(users(:staff))
     visit items_url
@@ -21,17 +29,17 @@ class ItemsTest < ApplicationSystemTestCase
     fill_in "Title", with: "System test item"
     fill_in "Description", with: "Created by a system test"
     find("#item_category").select("Water bottle")
-    page.execute_script(
-      "document.getElementById('item_date_found').value = arguments[0]",
-      @item.date_found.strftime("%Y-%m-%dT%H:%M")
-    )
+    fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
+    assert_field "Date found", placeholder: "YYYY-MM-DD HH:MM"
+    assert_text "No image selected"
 
     Tempfile.create(["system-test-photo", ".png"]) do |photo|
       photo.binmode
       photo.write(Base64.decode64("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jz8cAAAAASUVORK5CYII="))
       photo.flush
-      attach_file "Photo", photo.path
+      attach_file "Choose image", photo.path
 
+      assert_text File.basename(photo.path)
       assert_selector "img[alt='Selected photo preview']"
       click_on "Create Item"
 
@@ -46,7 +54,7 @@ class ItemsTest < ApplicationSystemTestCase
     click_on "Edit this item", match: :first
 
     find("#item_category").select(@item.category.humanize)
-    fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%dT%H:%M")
+    fill_in "Date found", with: @item.date_found.strftime("%Y-%m-%d %H:%M")
     fill_in "Description", with: @item.description
     fill_in "Title", with: "Updated system test item"
     click_on "Update Item"
