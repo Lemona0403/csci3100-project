@@ -34,12 +34,12 @@ class Claim < ApplicationRecord
 
   def approve!
     raise "The claim has been approved or rejected" unless pending?
-    update!(status: :approved)
+    update!(status: :approved, resolved_at: Time.current)
   end
 
   def reject!
     raise "The claim has been approved or rejected" unless pending?
-    update!(status: :rejected)
+    update!(status: :rejected, resolved_at: Time.current)
   end
 
   private

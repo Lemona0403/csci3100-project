@@ -13,7 +13,7 @@
     <%= claim.status.humanize %>
   </p>
 
-  <% if current_user.staff? %>
+  <% if current_user.staff? || current_user.admin? %>
     <p>
       <strong>Claimant:</strong>
       <%= claim.user.name %>
@@ -34,4 +34,11 @@
     <strong>Submitted:</strong>
     <%= claim.created_at.strftime("%Y-%m-%d %H:%M") %>
   </p>
+
+  <% if claim.approved? || claim.rejected? %>
+    <p>
+      <strong><%= claim.approved? ? "Approved" : "Rejected" %> at:</strong>
+      <%= claim.resolved_at&.strftime("%Y-%m-%d %H:%M") %>
+    </p>
+  <% end %>
 </div>

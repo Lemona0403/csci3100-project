@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_29_030622) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_29_064835) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -48,6 +48,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_29_030622) do
     t.string "message", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "resolved_at"
     t.index ["facility_id"], name: "index_claims_on_facility_id"
     t.index ["item_id"], name: "index_claims_on_item_id"
     t.index ["item_id"], name: "index_claims_one_pending_per_item", unique: true, where: "status = 0"

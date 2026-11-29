@@ -194,6 +194,7 @@ Item.where(status: [:claim_pending, :claimed]).find_each do |item|
     else
       :pending
     end
+  claim.resolved_at = Time.current
   claim.save!(validate: false)
 end
 
