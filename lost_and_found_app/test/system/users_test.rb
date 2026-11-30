@@ -14,6 +14,11 @@ class UsersTest < ApplicationSystemTestCase
   test "login password visibility can be toggled" do
     visit new_user_session_url
 
+    assert_selector ".remember-me-field"
+    assert_equal "flex",
+                 page.evaluate_script("getComputedStyle(document.querySelector('.remember-me-field')).display")
+    assert_selector ".remember-me-field input#user_remember_me + label[for='user_remember_me']",
+                    text: "Remember me"
     assert_selector "input#user_password[type='password']"
     click_button "Show password"
     assert_selector "input#user_password[type='text']"
