@@ -2,6 +2,35 @@
 
 <p>Find and claim items reported at your facility.</p>
 
+<details class="claim-process">
+  <summary>
+    <span class="claim-process-heading">How the claim process works</span>
+    <span class="claim-process-arrow" aria-hidden="true"></span>
+  </summary>
+  <ol>
+    <li>
+      <strong>Browse items</strong>
+      <p>Search found items and choose the one you believe is yours.</p>
+    </li>
+    <li>
+      <strong>Submit a claim</strong>
+      <p>Provide your contact information and details that can help identify the item.</p>
+    </li>
+    <li>
+      <strong>Staff reviews your claim</strong>
+      <p>Staff at the facility checks your claim and may contact you for more information.</p>
+    </li>
+    <li>
+      <strong>Visit the facility to collect the item</strong>
+      <p>Follow the facility's instructions and bring information that helps verify ownership.</p>
+    </li>
+    <li>
+      <strong>Staff records the decision</strong>
+      <p>Staff approves or rejects the claim after reviewing the information.</p>
+    </li>
+  </ol>
+</details>
+
 <% if user_signed_in? %>
   <%= link_to "Browse items", items_path %>
 <% else %>
