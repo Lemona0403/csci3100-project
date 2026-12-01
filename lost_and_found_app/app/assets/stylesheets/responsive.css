@@ -1,0 +1,37 @@
+@media (max-width: 640px) {
+   header nav {
+     padding: 0.65rem 0.75rem;
+   }
+
+   header nav .nav-account-info,
+   header nav .nav-actions {
+     gap: 0.25rem;
+   }
+
+   header nav .nav-actions form {
+     margin-left: 0;
+   }
+
+   main {
+     width: calc(100% - 1rem);
+     margin-block: 0.75rem;
+     padding: 1.1rem;
+     border-radius: 0.65rem;
+   }
+
+   main > form[method="get"] {
+     grid-template-columns: 1fr;
+     padding: 1rem;
+   }
+
+   main > form[method="get"] input[type="submit"] {
+     width: 100%;
+   }
+
+   #items > div,
+   #claims > div,
+   #facilities > div,
+   #users > div {
+     padding: 0.9rem;
+   }
+ }
