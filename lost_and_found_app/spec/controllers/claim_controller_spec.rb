@@ -2,12 +2,36 @@ require "rails_helper"
 
 RSpec.describe ClaimsController, type: :controller do
   describe "Access limit of claim" do
+    it "assigns all claims for admin" do
+      general = create(:user, :general)
+      facility = create(:facility)
+      item = build(:item, :claim_pending, facility: facility)
+      item.save!(validate: false)
+      claim = create(:claim, item: item, user: general, facility: facility)
+
+      sign_in create(:user, :admin)
+      get :index
+      expect(assigns(:claims)).to include(claim)
+    end
+
+    it "assigns all claims from same facility for staff" do
+      general = create(:user, :general)
+      facility = create(:facility)
+      item = build(:item, :claim_pending, facility: facility)
+      item.save!(validate: false)
+      claim = create(:claim, item: item, user: general, facility: facility)
+
+      sign_in create(:user, :staff, facility: facility)
+      get :index
+      expect(assigns(:claims)).to include(claim)
+    end
+
     it "cannot see other users' claims" do
       facility = create(:facility)
       user1 = create(:user, :general)
       user2 = create(:user, :general)
-      item = create(:item, status: :available, facility: facility)
-      item.update_column(:status, Item.statuses[:claim_pending])
+      item = build(:item, :claim_pending, facility: facility)
+      item.save!(validate: false)
       user1_claim = create(:claim, item: item, user: user1, facility: facility)
 
       sign_in user2
@@ -15,6 +39,19 @@ RSpec.describe ClaimsController, type: :controller do
       expect(response).to have_http_status(:ok)
       expect(assigns(:claims)).not_to include(user1_claim)
       expect(assigns(:claims)).to be_empty
+    end
+
+    it "blocks viewing another user's claim by changing path" do
+      user1 = create(:user, :general)
+      user2 = create(:user, :general)
+      facility = create(:facility)
+      item = build(:item, :claim_pending, facility: facility)
+      item.save!(validate: false)
+      claim = create(:claim, item: item, user: user1, facility: facility)
+
+      sign_in user2
+      get :show, params: { id: claim.id }
+      expect(response).to redirect_to(claims_path)
     end
   end
 
