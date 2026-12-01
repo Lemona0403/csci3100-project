@@ -68,19 +68,29 @@
 
 <% if @total_pages > 1 %>
   <nav aria-label="Item pages">
-    <% if @current_page > 1 %>
-      <%= link_to "Previous",
-                  items_path(request.query_parameters.except("page").merge(page: @current_page - 1)) %>
-    <% end %>
+    <div class="pagination-nav">
+      <% if @current_page > 1 %>
+        <%= link_to "← Previous",
+                    items_path(request.query_parameters.except("page").merge(page: @current_page - 1)),
+                    aria: { label: "Previous page" },
+                    data: { turbo: false } %>
+      <% else %>
+        <span class="pagination-spacer" aria-hidden="true"></span>
+      <% end %>
 
-    <span>Page <%= @current_page %> of <%= @total_pages %></span>
+      <span class="pagination-current-page">Page <%= @current_page %> of <%= @total_pages %></span>
 
-    <% if @current_page < @total_pages %>
-      <%= link_to "Next",
-                  items_path(request.query_parameters.except("page").merge(page: @current_page + 1)) %>
-    <% end %>
+      <% if @current_page < @total_pages %>
+        <%= link_to "Next →",
+                    items_path(request.query_parameters.except("page").merge(page: @current_page + 1)),
+                    aria: { label: "Next page" },
+                    data: { turbo: false } %>
+      <% else %>
+        <span class="pagination-spacer" aria-hidden="true"></span>
+      <% end %>
+    </div>
 
-    <%= form_with url: items_path, method: :get do |form| %>
+    <%= form_with url: items_path, method: :get, class: "page-jump-form" do |form| %>
       <% request.query_parameters.except("page").each do |key, value| %>
         <%= hidden_field_tag key, value %>
       <% end %>

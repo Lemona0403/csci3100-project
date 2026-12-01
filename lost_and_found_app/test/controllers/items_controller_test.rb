@@ -38,8 +38,11 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#items > div", count: 10
-    next_link = css_select("nav[aria-label='Item pages'] a").find { |link| link.text == "Next" }
+    next_link = css_select("nav[aria-label='Item pages'] a").find { |link| link.text == "Next →" }
     assert next_link
+    assert_equal "Next page", next_link["aria-label"]
+    assert_select "nav[aria-label='Item pages'] .pagination-nav"
+    assert_select "nav[aria-label='Item pages'] .page-jump-form"
     assert_includes next_link["href"], "query=Pagination"
     assert_includes next_link["href"], "category=clothing"
     assert_includes next_link["href"], "status=available"
@@ -56,6 +59,9 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#items > div", count: 2
+    previous_link = css_select("nav[aria-label='Item pages'] a").find { |link| link.text == "← Previous" }
+    assert previous_link
+    assert_equal "Previous page", previous_link["aria-label"]
     assert_select "nav[aria-label='Item pages'] span", text: "Page 2 of 2"
     assert_select "nav[aria-label='Item pages'] input[type='number'][name='page'][value='2']"
   end
@@ -74,8 +80,8 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='category']"
     assert_select "select[name='status']"
     assert_select "select[name='sort'] option[selected='selected'][value='newest']"
-    assert_select "input[name='date_from'][type='date']"
-    assert_select "input[name='date_to'][type='date']"
+    assert_select "input[name='date_from'][placeholder='YYYY-MM-DD']"
+    assert_select "input[name='date_to'][placeholder='YYYY-MM-DD']"
   end
 
   test "filters items by inclusive date-found range" do
@@ -185,6 +191,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should show item" do
     get item_url(@item)
     assert_response :success
+    assert_select "a.button-link", text: "Edit this item"
   end
 
   test "should get edit" do

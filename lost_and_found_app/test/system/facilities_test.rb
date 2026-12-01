@@ -3,6 +3,7 @@ require "application_system_test_case"
 class FacilitiesTest < ApplicationSystemTestCase
   setup do
     @facility = facilities(:one)
+    sign_in_as(users(:admin))
   end
 
   test "visiting the index" do

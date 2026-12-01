@@ -71,28 +71,62 @@
 
 nav[aria-label$="pages"] {
    display: flex;
+   flex-direction: column;
    align-items: center;
-   flex-wrap: wrap;
-   gap: 0.75rem;
+   gap: 1rem;
    margin-top: 1.5rem;
    padding-top: 1rem;
    border-top: 1px solid var(--color-border);
  }
 
-nav[aria-label$="pages"] form {
+nav[aria-label$="pages"] .pagination-nav {
+   display: flex;
+   width: min(100%, 30rem);
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+ }
+
+nav[aria-label$="pages"] .pagination-nav > :first-child,
+nav[aria-label$="pages"] .pagination-nav > :last-child {
+   flex: 1 1 0;
+}
+
+nav[aria-label$="pages"] .pagination-nav > :first-child {
+   text-align: left;
+}
+
+nav[aria-label$="pages"] .pagination-nav > :last-child {
+   text-align: right;
+}
+
+nav[aria-label$="pages"] .pagination-current-page {
+   white-space: nowrap;
+}
+
+nav[aria-label$="pages"] .pagination-nav a {
+   text-decoration: none;
+}
+
+nav[aria-label$="pages"] .page-jump-form {
    display: flex;
    align-items: center;
-   flex-wrap: wrap;
+   justify-content: center;
    gap: 0.5rem;
    margin: 0;
- }
+}
 
-nav[aria-label$="pages"] form label {
+nav[aria-label$="pages"] .page-jump-form label {
    margin: 0;
+   white-space: nowrap;
  }
 
-nav[aria-label$="pages"] form input[type="number"] {
+nav[aria-label$="pages"] .page-jump-form input[type="number"] {
    width: 5rem;
+ }
+
+nav[aria-label$="pages"] .page-jump-form input[type="submit"] {
+   width: auto;
  }
 
 .item-photo {

@@ -13,8 +13,8 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='status'] option", count: 3
     assert_select "select[name='status'] option[selected='selected'][value='pending']"
     assert_select "select[name='sort'] option[selected='selected'][value='latest']"
-    assert_select "input[name='submitted_from'][type='date']"
-    assert_select "input[name='submitted_to'][type='date']"
+    assert_select "input[name='submitted_from'][placeholder='YYYY-MM-DD']"
+    assert_select "input[name='submitted_to'][placeholder='YYYY-MM-DD']"
     assert_select "a", text: "Browse items to claim", count: 0
   end
 
@@ -80,8 +80,11 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#claims > div", count: 10
-    next_link = css_select("nav[aria-label='Claim pages'] a").find { |link| link.text == "Next" }
+    next_link = css_select("nav[aria-label='Claim pages'] a").find { |link| link.text == "Next →" }
     assert next_link
+    assert_equal "Next page", next_link["aria-label"]
+    assert_select "nav[aria-label='Claim pages'] .pagination-nav"
+    assert_select "nav[aria-label='Claim pages'] .page-jump-form"
     assert_includes next_link["href"], "query=Test"
     assert_includes next_link["href"], "status=pending"
     assert_includes next_link["href"], "sort=earliest"
@@ -94,6 +97,9 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#claims > div", count: 3
+    previous_link = css_select("nav[aria-label='Claim pages'] a").find { |link| link.text == "← Previous" }
+    assert previous_link
+    assert_equal "Previous page", previous_link["aria-label"]
     assert_select "nav[aria-label='Claim pages'] span", text: "Page 2 of 2"
     assert_select "nav[aria-label='Claim pages'] input[type='number'][name='page'][value='2']"
 

@@ -21,6 +21,33 @@ class ItemsTest < ApplicationSystemTestCase
     assert_field "Found to", placeholder: "YYYY-MM-DD"
   end
 
+  test "admin sees only second-page items after repeated refreshes" do
+    sign_in_as(users(:admin))
+    created_items = 12.times.map do |index|
+      Item.create!(
+        title: "Admin refresh pagination #{index}",
+        description: "Pagination refresh test",
+        category: :clothing,
+        status: :available,
+        date_found: Time.zone.local(2026, 12, 1) + index.minutes,
+        facility: users(:staff).facility
+      )
+    end
+
+    visit items_url(query: "Admin refresh pagination")
+    click_link "Next →"
+
+    expected_ids = created_items.first(2).reverse.map { |item| "item_#{item.id}" }
+    assert_equal expected_ids, page.all("div[id^='item_']").map { |element| element[:id] }
+    assert_equal 2, page.all("a", text: "Show this item").length
+
+    2.times do
+      page.refresh
+      assert_equal expected_ids, page.all("div[id^='item_']").map { |element| element[:id] }
+      assert_equal 2, page.all("a", text: "Show this item").length
+    end
+  end
+
   test "should create item" do
     sign_in_as(users(:staff))
     visit items_url
