@@ -328,6 +328,26 @@
    transition: background-color 140ms ease, transform 140ms ease;
  }
 
+ .button-link {
+   display: inline-flex;
+   min-height: 2.75rem;
+   align-items: center;
+   justify-content: center;
+   margin-top: 0.75rem;
+   padding: 0.6rem 1rem;
+   border: 1px solid var(--color-primary);
+   border-radius: 0.5rem;
+   background: var(--color-primary);
+   color: var(--color-white);
+   font-weight: 650;
+   text-decoration: none;
+ }
+
+ .button-link:hover {
+   background: #38165f;
+   color: var(--color-white);
+ }
+
  button:hover,
  input[type="submit"]:hover {
    background: #38165f;

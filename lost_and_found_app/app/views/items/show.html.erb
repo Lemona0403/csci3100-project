@@ -8,8 +8,8 @@
   <%= link_to "Back to items", items_path %>
 
   <% if user_signed_in? &&
-        current_user.staff? &&
-        current_user.facility_id == @item.facility_id %>
+        (current_user.admin? ||
+          (current_user.staff? && current_user.facility_id == @item.facility_id)) %>
     |
     <%= link_to "Edit this item", edit_item_path(@item) %>
     <%= button_to "Destroy this item", @item, method: :delete %>

@@ -80,4 +80,15 @@ class ItemsTest < ApplicationSystemTestCase
 
     assert_text "Item was successfully destroyed"
   end
+
+  test "admin can destroy an item" do
+    sign_in_as(users(:admin))
+    visit item_url(@item)
+
+    assert_button "Destroy this item"
+    click_button "Destroy this item"
+
+    assert_text "Item was successfully destroyed"
+    assert_not Item.exists?(@item.id)
+  end
 end

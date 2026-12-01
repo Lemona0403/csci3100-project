@@ -13,6 +13,7 @@ class UsersTest < ApplicationSystemTestCase
 
   test "login password visibility can be toggled" do
     visit new_user_session_url
+    assert_link "Back to homepage", href: root_path
 
     assert_selector ".remember-me-field"
     assert_equal "flex",
@@ -35,6 +36,15 @@ class UsersTest < ApplicationSystemTestCase
     click_button "Log in"
 
     assert_text "Signed in as #{@user.name}"
+  end
+
+  test "sign up page links back to homepage" do
+    visit new_user_registration_url
+
+    click_link "Back to homepage"
+
+    assert_current_path root_path
+    assert_selector "h1", text: "Lost & Found"
   end
 
   test "account information and navigation actions are in separate rows" do
