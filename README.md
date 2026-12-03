@@ -1,4 +1,4 @@
-# Campus Lost and Found
+# CUHK Lost & Found
 
 A Ruby on Rails application for reporting and browsing found items on campus, and for managing claims to those items.
 

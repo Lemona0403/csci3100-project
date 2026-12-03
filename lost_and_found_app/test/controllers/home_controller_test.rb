@@ -4,6 +4,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get home_index_url
     assert_response :success
+    assert_select "title", "CUHK Lost & Found"
   end
 
   test "shows the item claim process in order" do
@@ -53,7 +54,9 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_select "details.homepage-policies:not([open]) > summary", text: "Policies"
-    assert_select "details.homepage-policies li", count: 2
+    assert_select "details.homepage-policies li", count: 3
+    assert_select "details.homepage-policies li",
+                  text: /This app currently covers only libraries and the Sport Centre/
     assert_select "details.key-contacts:not([open]) > summary", text: "Key Contacts"
     assert_select "details.key-contacts li", count: 4
     assert_select "details.key-contacts a[href='mailto:admin@example.com']"

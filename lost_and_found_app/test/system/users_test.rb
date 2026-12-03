@@ -44,7 +44,7 @@ class UsersTest < ApplicationSystemTestCase
     click_link "Back to homepage"
 
     assert_current_path root_path
-    assert_selector "h1", text: "Lost & Found"
+    assert_selector "h1", text: "CUHK Lost & Found"
   end
 
   test "account information and navigation actions are in separate rows" do

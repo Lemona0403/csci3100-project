@@ -80,6 +80,10 @@
    padding: 0 1.5rem 1.25rem 3rem;
  }
 
+.homepage-policies ul {
+   max-width: 70ch;
+ }
+
 .claim-process li {
    padding: 0.35rem 0;
  }

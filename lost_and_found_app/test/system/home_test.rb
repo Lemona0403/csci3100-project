@@ -59,4 +59,11 @@ class HomeTest < ApplicationSystemTestCase
 
     assert_no_link "Manage announcements"
   end
+
+  test "homepage does not show a Browse items link to signed-in users" do
+    sign_in_as(users(:one))
+
+    assert_no_link "Browse items"
+    assert_link "Items", href: items_path
+  end
 end

@@ -1,4 +1,4 @@
-<h1>Lost & Found</h1>
+<h1>CUHK Lost &amp; Found</h1>
 
 <p>Find and claim items reported at your facility.</p>
 
@@ -38,6 +38,10 @@
       Users are responsible for their own belongings, and the University accepts no liability for
       loss or damage to personal property. Therefore, recovery of items lost in gyms etc. depends
       heavily on records kept by on-site staff.
+    </li>
+    <li>
+      This app currently covers only libraries and the Sport Centre. If you lose an item at another
+      facility or building, please contact that facility's office directly.
     </li>
   </ul>
 </details>
@@ -97,9 +101,7 @@
   </ol>
 </details>
 
-<% if user_signed_in? %>
-  <%= link_to "Browse items", items_path %>
-<% else %>
+<% unless user_signed_in? %>
   <p>Log in to browse the lost-and-found items.</p>
   <%= link_to "Create an account", new_user_registration_path %>
 <% end %>
