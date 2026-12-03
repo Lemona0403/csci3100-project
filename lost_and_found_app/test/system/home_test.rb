@@ -39,6 +39,21 @@ class HomeTest < ApplicationSystemTestCase
     assert_text "Library hours update"
   end
 
+  test "policies and key contacts are hidden until their sections are opened" do
+    visit root_url
+
+    assert_no_text "Lost items are typically kept at the service counter"
+    find("summary", text: "Policies").click
+    assert_text "Lost items are typically kept at the service counter for 7 days."
+
+    assert_no_text "Receives unclaimed items from the Library"
+    find("summary", text: "Key Contacts").click
+    assert_text "Receives unclaimed items from the Library and Sport Centre"
+    assert_link "admin@example.com", href: "mailto:admin@example.com"
+    assert_link "3943 7999", href: "tel:+85239437999"
+    assert_link "2603 6776", href: "tel:+85226036776"
+  end
+
   test "non-admin does not see announcement management link" do
     sign_in_as(users(:one))
 

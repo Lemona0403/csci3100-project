@@ -12,12 +12,12 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "details.claim-process:not([open])"
     assert_select "details.claim-process > summary", text: /How the claim process works/
-    assert_select ".claim-process li", count: 5
-    assert_select ".claim-process li strong", text: "Browse items"
-    assert_select ".claim-process li strong", text: "Submit a claim"
-    assert_select ".claim-process li strong", text: "Staff reviews your claim"
-    assert_select ".claim-process li strong", text: "Visit the facility to collect the item"
-    assert_select ".claim-process li strong", text: "Staff records the decision"
+    assert_select ".claim-process > ol li", count: 5
+    assert_select ".claim-process > ol li strong", text: "Browse items"
+    assert_select ".claim-process > ol li strong", text: "Submit a claim"
+    assert_select ".claim-process > ol li strong", text: "Staff reviews your claim"
+    assert_select ".claim-process > ol li strong", text: "Visit the facility to collect the item"
+    assert_select ".claim-process > ol li strong", text: "Staff records the decision"
   end
 
   test "shows an empty state when there are no announcements" do
@@ -47,6 +47,18 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "details.announcements:not([open])"
     assert_select "details.announcements > summary", text: "Announcements"
     assert_select "details.announcements article.announcement", count: 1
+  end
+
+  test "shows policies and key contacts in collapsed disclosures" do
+    get root_url
+
+    assert_select "details.homepage-policies:not([open]) > summary", text: "Policies"
+    assert_select "details.homepage-policies li", count: 2
+    assert_select "details.key-contacts:not([open]) > summary", text: "Key Contacts"
+    assert_select "details.key-contacts li", count: 4
+    assert_select "details.key-contacts a[href='mailto:admin@example.com']"
+    assert_select "details.key-contacts a[href='tel:+85239437999']", text: "3943 7999"
+    assert_select "details.key-contacts a[href='tel:+85226036776']", text: "2603 6776"
   end
 
   test "homepage does not expose announcement management controls" do
