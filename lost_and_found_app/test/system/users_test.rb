@@ -47,6 +47,17 @@ class UsersTest < ApplicationSystemTestCase
     assert_selector "h1", text: "CUHK Lost & Found"
   end
 
+  test "forgot password page directs users to email the admin" do
+    visit new_user_session_url
+    click_link "Forgot your password?"
+
+    assert_text "Please email admin@example.com"
+    assert_text "include your account name and registered email"
+    assert_text "Do not send a new password by email."
+    assert_link "admin@example.com", href: "mailto:admin@example.com"
+    assert_no_button "Send me password reset instructions"
+  end
+
   test "account information and navigation actions are in separate rows" do
     sign_in_as(users(:staff))
 

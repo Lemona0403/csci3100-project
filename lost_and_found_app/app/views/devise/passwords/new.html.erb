@@ -1,16 +1,8 @@
 <h2>Forgot your password?</h2>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Send me password reset instructions" %>
-  </div>
-<% end %>
+<p>
+  Please email <%= mail_to "admin@example.com" %> and include your account name and registered
+  email to request a password reset. Do not send a new password by email.
+</p>
 
 <%= render "devise/shared/links" %>
