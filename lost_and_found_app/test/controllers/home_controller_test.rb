@@ -60,8 +60,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "details.key-contacts:not([open]) > summary", text: "Key Contacts"
     assert_select "details.key-contacts li", count: 4
     assert_select "details.key-contacts a[href='mailto:admin@example.com']"
-    assert_select "details.key-contacts a[href='tel:+85239437999']", text: "3943 7999"
-    assert_select "details.key-contacts a[href='tel:+85226036776']", text: "2603 6776"
+    assert_select "details.key-contacts a[href='tel:+85212345678']", text: "1234 5678"
+    assert_select "details.key-contacts a[href='tel:+85287654321']", text: "8765 4321"
   end
 
   test "homepage does not expose announcement management controls" do

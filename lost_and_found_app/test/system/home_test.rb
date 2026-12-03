@@ -50,8 +50,8 @@ class HomeTest < ApplicationSystemTestCase
     find("summary", text: "Key Contacts").click
     assert_text "Receives unclaimed items from the Library and Sport Centre"
     assert_link "admin@example.com", href: "mailto:admin@example.com"
-    assert_link "3943 7999", href: "tel:+85239437999"
-    assert_link "2603 6776", href: "tel:+85226036776"
+    assert_link "1234 5678", href: "tel:+85212345678"
+    assert_link "8765 4321", href: "tel:+85287654321"
   end
 
   test "non-admin does not see announcement management link" do

@@ -7,6 +7,9 @@
 require 'simplecov' 
 SimpleCov.start 'rails' 
 require 'cucumber/rails'
+require_relative '../../test/support/test_database_cleaner'
+
+TestDatabaseCleaner.clean!
 
 #Warden fakes a logged-in user and defines login_as & logout under Devise
 include Warden::Test::Helpers
