@@ -2,6 +2,28 @@
 
 <p>Find and claim items reported at your facility.</p>
 
+<details class="claim-process announcements">
+  <summary>
+    <span class="claim-process-heading">Announcements</span>
+    <span class="claim-process-arrow" aria-hidden="true"></span>
+  </summary>
+
+  <% if @announcements.any? %>
+    <div id="announcements-list">
+      <% @announcements.each do |announcement| %>
+        <article class="announcement" id="<%= dom_id(announcement) %>">
+          <p><%= announcement.content %></p>
+          <time datetime="<%= announcement.created_at.iso8601 %>">
+            Published <%= announcement.created_at.strftime("%Y-%m-%d %H:%M") %>
+          </time>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No announcement yet.</p>
+  <% end %>
+</details>
+
 <details class="claim-process">
   <summary>
     <span class="claim-process-heading">How the claim process works</span>

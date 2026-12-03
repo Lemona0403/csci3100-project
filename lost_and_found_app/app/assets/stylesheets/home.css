@@ -1,3 +1,36 @@
+.announcements {
+   margin-block: 1.5rem;
+ }
+
+.announcement {
+   margin-block: 0.75rem;
+   padding: 1rem;
+   border: 1px solid var(--color-border);
+   border-left: 4px solid var(--color-accent);
+   border-radius: 0.65rem;
+   background: var(--color-background);
+ }
+
+.announcement p {
+   margin-top: 0;
+   white-space: pre-wrap;
+ }
+
+.announcement time {
+   display: block;
+   margin-block: 0.5rem;
+   color: var(--color-muted);
+   font-size: 0.9rem;
+ }
+
+.announcement form {
+   margin: 0.75rem 0 0;
+ }
+
+.announcements textarea {
+   min-height: 6rem;
+ }
+
 .claim-process {
    margin-block: 1.5rem;
    border: 1px solid var(--color-border);

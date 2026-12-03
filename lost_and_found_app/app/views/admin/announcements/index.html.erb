@@ -1,0 +1,32 @@
+<h1>Manage announcements</h1>
+
+<% if @announcements.size < Announcement::MAX_COUNT %>
+  <%= form_with model: @announcement, url: admin_announcements_path do |form| %>
+    <div>
+      <%= form.label :content, "New announcement" %>
+      <%= form.text_area :content, required: true %>
+    </div>
+    <%= form.submit "Publish announcement" %>
+  <% end %>
+<% else %>
+  <p>You can have up to 3 announcements. Delete one to publish another.</p>
+<% end %>
+
+<h2>Published announcements</h2>
+<% if @announcements.any? %>
+  <div id="announcements-list">
+    <% @announcements.each do |announcement| %>
+      <article class="announcement" id="<%= dom_id(announcement) %>">
+        <p><%= announcement.content %></p>
+        <time datetime="<%= announcement.created_at.iso8601 %>">
+          Published <%= announcement.created_at.strftime("%Y-%m-%d %H:%M") %>
+        </time>
+        <%= button_to "Delete announcement",
+                      admin_announcement_path(announcement),
+                      method: :delete %>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <p>No announcements yet.</p>
+<% end %>

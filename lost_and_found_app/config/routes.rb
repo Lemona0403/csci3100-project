@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   devise_for :users
   namespace :admin do
     resources :staff, only: %i[new create index]
+    resources :announcements, only: %i[index create destroy]
   end
   resources :items do
     resources :claims, only: %i[new create]
