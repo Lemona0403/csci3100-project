@@ -1,4 +1,5 @@
 Feature: How claim status is changed together with item status
+
   Background:
     Given facility "University Library" exists
     And staff "staff.ulib@example.com" belongs to "University Library"

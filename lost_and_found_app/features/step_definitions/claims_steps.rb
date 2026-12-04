@@ -26,9 +26,23 @@ When (/^I try to claim "(.*)"$/) do |title|
   visit new_item_claim_path(item)
 end
 
+When (/^I try to view the claim for "(.*)"$/) do |title|
+  item = Item.find_by!(title: title)
+  claim = item.claims.order(:id).last!
+  visit claim_path(claim)
+end
+
+Then (/^I should be redirected to the claims page$/) do
+  expect(page).to have_current_path(claims_path)
+end
+
 Then (/^I should be redirected to the items page$/) do
   expect(page).not_to have_field("Contact info")
   expect(page).not_to have_button("Create Claim")
+end
+
+Then (/^I should see that the claim cannot be viewed$/) do
+  expect(page).to have_content(/You cannot view other users' claims/i)
 end
 
 When (/^I approve the claim for "(.*)"$/) do |title|

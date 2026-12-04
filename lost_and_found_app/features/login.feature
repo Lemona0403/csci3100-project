@@ -1,4 +1,5 @@
 Feature: Require login
+
   Scenario: Guest is redirected to login
     Given I am not logged in
     When I visit the items page

@@ -9,13 +9,41 @@ Given (/^available item "(.*)" exists at "(.*)"$/) do |title, facility_name|
   item.save!
 end
 
+When (/^I try to view "(.*)"$/) do |title|
+  item = Item.find_by!(title: title)
+  visit item_path(item)
+end
+
+When (/^I search items with "(.*)"$/) do |query|
+  visit items_path
+  fill_in "Search title or description", with: query
+  click_button "Search"
+end
+
+When (/^I create item "(.*)" at my facility$/) do |title|
+  visit new_item_path
+  fill_in "Title", with: title
+  fill_in "Description", with: title
+  select "Others", from: "Category"
+  fill_in "Date found", with: "2026-01-01 00:00"
+  click_button "Create Item"
+end
+
 Then (/^item "(.*)" should have status "(.*)"$/) do |title, status|
   item = Item.find_by!(title: title)
   expect(item.status).to eq(status)
 end
 
+Then (/^I should see that the item cannot be viewed$/) do
+  expect(page).to have_content(/You can only view available items/i)
+end
+
 Then (/^I should see that the item cannot be claimed$/) do
-  expect(page).to have_content(/not available/i)
+  expect(page).to have_content(/The item is not available/i)
+end
+
+Then (/^I should see wrong facility$/) do
+  expect(page).to have_content(/You cannot view other facilities' items./i)
 end
 
 Then (/^I should see item "(.*)"$/) do |title|
