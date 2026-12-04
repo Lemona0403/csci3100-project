@@ -1,8 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Admin staff management", type: :request do
-  include Devise::Test::IntegrationHelpers
-
   let(:facility) { create(:facility, name: "University Library") }
 
   describe "GET /admin/staff" do

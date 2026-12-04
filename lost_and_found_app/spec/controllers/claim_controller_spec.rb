@@ -53,6 +53,29 @@ RSpec.describe ClaimsController, type: :controller do
       get :show, params: { id: claim.id }
       expect(response).to redirect_to(claims_path)
     end
+
+    it "blocks user to edit the claim" do
+      general = create(:user, :general)
+      staff = create(:user, :staff)
+      admin = create(:user, :admin)
+      facility = create(:facility)
+      item = build(:item, :claim_pending, facility: facility)
+      item.save!(validate: false)
+      claim = create(:claim, item: item, user: general, facility: facility)
+
+      sign_in general
+      get :edit, params: { id: claim.id }
+      expect(response).to redirect_to(root_path)
+
+      sign_in staff
+      get :edit, params: { id: claim.id }
+      expect(response).to redirect_to(root_path)
+      
+      sign_in admin
+      get :edit, params: { id: claim.id }
+      expect(response).to redirect_to(claim_path(claim))
+
+    end
   end
 
   describe "Create claims" do
