@@ -11,7 +11,7 @@
 
   <p>
     <strong>Category:</strong>
-    <%= item.category.humanize %>
+    <%= item.category == "ID_card" ? "ID card" : item.category.humanize %>
   </p>
 
   <p>

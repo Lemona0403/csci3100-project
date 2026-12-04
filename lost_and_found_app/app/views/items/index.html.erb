@@ -9,7 +9,11 @@
   <div>
     <%= form.label :category %>
     <%= form.select :category,
-                    Item.categories.keys.map { |category| [category.humanize, category] },
+                    Item.categories.keys.map { |category| 
+                      label = category.humanize
+                      label = "ID card" if category == "ID_card"
+                      [label, category] 
+                    },
                     { include_blank: "All categories", selected: params[:category] } %>
   </div>
 
