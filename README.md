@@ -28,7 +28,6 @@ A Ruby on Rails web application for reporting and browsing found items on campus
 - The service currently covers libraries and the Sport Centre. For items lost at other facilities or buildings, contact that facility's office directly.
 - Password resets are not automated. Users must email the administrator with their account name and registered email; they should not email a password.
 - Announcements are limited to three active entries and cannot be edited.
-- The app is not deployed yet.
 
 ## Runtime and data stores
 
@@ -66,7 +65,7 @@ The following accounts are created by `bin/rails db:seed`. Staff examples cover 
 
 ## Deployment
 
-**Deployed URL:** Not deployed.
+**Deployed URL:** https://csci3100-project-production-17cd746e.up.railway.app/
 
 ## Testing and development evidence
 
@@ -86,7 +85,7 @@ bin/rails test:system
 Run the Cucumber behavior suite:
 
 ```sh
-bin/cucumber
+bundle exec cucumber
 ```
 
 Run the supplementary RSpec suite:
@@ -99,10 +98,10 @@ Latest local verification:
 
 - Rails Minitest: **76 runs, 307 assertions, 0 failures**.
 - Rails system tests: **33 runs, 115 assertions, 0 failures**.
-- Cucumber: **12 scenarios, 146 steps, 0 failures**.
-- RSpec: **47 examples, 0 failures**.
+- Cucumber: **23 scenarios, 263 steps, 0 failures**.
+- RSpec: **50 examples, 0 failures**.
 
-RSpec and Cucumber clear application data from the shared test database before their suites start, so existing Minitest fixture data cannot affect the one-administrator validation. SimpleCov coverage is **75.72% for RSpec alone (365/482 lines)** and **50.82% for Cucumber alone (245/482 lines)**; neither is total application coverage. Both suites share `coverage/.resultset.json`, so running one after the other without clearing that file merges their results. For an isolated RSpec result, run from `lost_and_found_app`:
+RSpec and Cucumber clear application data from the shared test database before their suites start, so existing Minitest fixture data cannot affect the one-administrator validation. SimpleCov coverage is **81.68% for RSpec alone (388/475 lines)** and **75.36% for Cucumber alone (358/475 lines)**; The merged coverage for both is **86.10% (409/475 lines)**. For an isolated RSpec result, run from `lost_and_found_app`:
 
 ```sh
 rm -f coverage/.resultset.json coverage/.resultset.json.lock
@@ -113,12 +112,12 @@ For an isolated Cucumber result, clear the result file before running:
 
 ```sh
 rm -f coverage/.resultset.json coverage/.resultset.json.lock
-bin/cucumber
+bundle exec cucumber
 ```
 
 The HTML report is generated at `lost_and_found_app/coverage/index.html`.
 
-**CI:** CI is not configured yet, so there is no run link for this submission. Check the [GitHub Actions page](https://github.com/Lemona0403/csci3100-project/actions); add a link to the submitted-version run when CI is set up.
+**CI:** https://github.com/Lemona0403/csci3100-project/actions/workflows/ci.yml
 
 ### TDD/BDD example
 
