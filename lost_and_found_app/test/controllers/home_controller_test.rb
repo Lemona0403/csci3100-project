@@ -40,6 +40,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_operator response.body.index("Newer announcement"), :<, response.body.index("Older announcement")
   end
 
+  test "renders announcement publication timestamps in Hong Kong time" do
+    announcement = Announcement.create!(content: "Local publication time")
+    announcement.update_column(:created_at, Time.utc(2026, 12, 9, 14, 0, 0))
+
+    get root_url
+
+    assert_response :success
+    assert_includes response.body, "2026-12-09 22:00"
+  end
+
   test "shows the announcements disclosure collapsed on the homepage" do
     Announcement.create!(content: "Library hours update")
 

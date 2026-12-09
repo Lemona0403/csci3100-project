@@ -39,11 +39,16 @@ class UsersController < ApplicationController
 
   # PATCH/PUT /users/1 or /users/1.json
   def update
+    attributes = user_params
+    current_password_valid = attributes[:password].blank? ||
+      current_user.valid_password?(params.dig(:user, :current_password).to_s)
+
     respond_to do |format|
-      if @user.update(user_params)
+      if current_password_valid && @user.update(attributes)
         format.html { redirect_to @user, notice: "User was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @user }
       else
+        @user.errors.add(:current_password, :invalid) unless current_password_valid
         format.html { render :edit, status: :unprocessable_content }
         format.json { render json: @user.errors, status: :unprocessable_content }
       end

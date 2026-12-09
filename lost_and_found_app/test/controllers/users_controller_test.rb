@@ -145,6 +145,34 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_url
   end
 
+  test "rejects changing an account name to another user's name" do
+    sign_in @user
+
+    patch user_url(@user), params: { user: { name: users(:two).name } }
+
+    assert_response :unprocessable_content
+    assert_equal "Test User One", @user.reload.name
+    assert_includes response.body, "has already been taken"
+  end
+
+  test "requires the current password to change a password" do
+    sign_in @user
+    new_password = "NewPassword123!"
+
+    patch user_url(@user), params: {
+      user: {
+        password: new_password,
+        password_confirmation: new_password,
+        current_password: "WrongPassword123!"
+      }
+    }
+
+    assert_response :unprocessable_content
+    assert @user.reload.valid_password?("password")
+    assert_not @user.valid_password?(new_password)
+    assert_includes response.body, "Current password is invalid"
+  end
+
 
   test "should show user" do
     sign_in @user

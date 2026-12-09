@@ -13,7 +13,7 @@ class User < ApplicationRecord
   #ensure staff have facility_id, general users have no facility_id
   validates :name, presence: true
   validates :name, length: { maximum: 50 }
-  validates :name, uniqueness: { case_sensitive: true }, on: :create
+  validates :name, uniqueness: { case_sensitive: true }
   validates :facility_id, presence: true, if: :staff?
   validates :facility_id, absence: true, if: -> { general? || admin? }
   validate :password_has_three_character_types, if: -> { password.present? }

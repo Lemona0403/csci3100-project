@@ -125,8 +125,13 @@ class UsersTest < ApplicationSystemTestCase
     click_on "Edit this user", match: :first
 
     assert_no_link "Show this user"
+    assert_selector "input#user_password[type='password'][autocomplete='new-password']"
+    assert_selector "input#user_password_confirmation[type='password'][autocomplete='new-password']"
+    assert_selector "input#user_current_password[type='password'][autocomplete='current-password']"
 
     fill_in "Password", with: "NewPassword123!"
+    fill_in "Password confirmation", with: "NewPassword123!"
+    fill_in "Current password (required to change password)", with: "password"
     fill_in "Name", with: "Updated Test User"
     click_on "Update User"
 

@@ -205,6 +205,15 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Water bottle"
   end
 
+  test "renders claim submission timestamps in Hong Kong time" do
+    @claim.update_column(:created_at, Time.utc(2026, 12, 9, 14, 0, 0))
+
+    get claim_url(@claim)
+
+    assert_response :success
+    assert_includes response.body, "2026-12-09 22:00"
+  end
+
   test "general users do not see claim management controls" do
     get claim_url(@claim)
 

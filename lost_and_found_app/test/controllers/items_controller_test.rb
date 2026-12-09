@@ -194,6 +194,15 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.button-link", text: "Edit this item"
   end
 
+  test "renders the date found in Hong Kong time" do
+    @item.update_column(:date_found, Time.utc(2026, 12, 9, 14, 0, 0))
+
+    get item_url(@item)
+
+    assert_response :success
+    assert_includes response.body, "2026-12-09 22:00"
+  end
+
   test "should get edit" do
     get edit_item_url(@item)
     assert_response :success
