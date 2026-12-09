@@ -11,6 +11,9 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     sign_in users(:admin)
     get users_url
     assert_response :success
+    assert_select "form[action=?] input[name='_method'][value='delete']", user_path(users(:one))
+    assert_select "form[action=?] input[name='_method'][value='delete']", user_path(users(:two))
+    assert_select "form[action=?] input[name='_method'][value='delete']", user_path(users(:admin)), count: 0
   end
 
   test "should get new" do
@@ -164,9 +167,33 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test "should destroy user" do
     sign_in @user
     assert_difference("User.count", -1) do
-      delete user_url(@user)
+      assert_difference("Claim.count", -1) do
+        delete user_url(@user)
+      end
     end
 
     assert_redirected_to root_url
+    assert_predicate items(:one).reload, :available?
+  end
+
+  test "admin can delete another user" do
+    sign_in users(:admin)
+
+    assert_difference("User.count", -1) do
+      delete user_url(users(:two))
+    end
+
+    assert_redirected_to root_url
+  end
+
+  test "admin cannot delete the admin account" do
+    sign_in users(:admin)
+
+    assert_no_difference("User.count") do
+      delete user_url(users(:admin))
+    end
+
+    assert_redirected_to user_url(users(:admin))
+    assert_equal "Admin account cannot be destroyed", flash[:alert]
   end
 end

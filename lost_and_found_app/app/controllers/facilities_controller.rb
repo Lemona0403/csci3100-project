@@ -50,11 +50,16 @@ class FacilitiesController < ApplicationController
 
   # DELETE /facilities/1 or /facilities/1.json
   def destroy
-    @facility.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to facilities_path, notice: "Facility was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+    if @facility.destroy
+      respond_to do |format|
+        format.html { redirect_to facilities_path, notice: "Facility was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      end
+    else
+      respond_to do |format|
+        format.html { redirect_to @facility, alert: @facility.errors.full_messages.to_sentence }
+        format.json { render json: @facility.errors, status: :unprocessable_content }
+      end
     end
   end
 

@@ -74,6 +74,18 @@ class UsersTest < ApplicationSystemTestCase
     assert_no_button "Destroy this user"
   end
 
+  test "admin can delete another user from the users list" do
+    target_user = users(:two)
+    sign_in_as(users(:admin))
+    visit users_url
+
+    find("form[action='#{user_path(target_user)}'] button").click
+
+    assert_text "User was successfully destroyed"
+    assert_not User.exists?(target_user.id)
+    assert_predicate items(:two).reload, :available?
+  end
+
   test "non-admin can see user edit and destroy buttons" do
     sign_in_as(@user)
     visit user_url(@user)

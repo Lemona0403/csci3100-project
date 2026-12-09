@@ -3,6 +3,8 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable, :lockable
 
+  before_destroy :release_pending_claim_items
+
   belongs_to :facility, optional: true
   has_many :claims, dependent: :destroy
   has_many :items, through: :claims
@@ -29,6 +31,16 @@ class User < ApplicationRecord
   end
 
   private
+
+  def release_pending_claim_items
+    claims.pending.includes(:item).each do |claim|
+      item = claim.item
+      next unless item.claim_pending?
+      next if item.claims.pending.where.not(id: claim.id).exists?
+
+      item.cancel_claim!
+    end
+  end
 
   def password_has_three_character_types
     character_types = [

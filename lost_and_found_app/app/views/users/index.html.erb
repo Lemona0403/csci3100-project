@@ -6,6 +6,9 @@
     <p>
       <%= link_to "Show this user", user %>
     </p>
+    <% unless user.admin? %>
+      <%= button_to "Delete user", user_path(user), method: :delete %>
+    <% end %>
   <% end %>
 </div>
 
