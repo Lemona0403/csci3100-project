@@ -2,6 +2,11 @@
    margin-block: 1.5rem;
  }
 
+.announcements > p {
+   margin: 0;
+   padding: 0 1.25rem 1.25rem;
+ }
+
 .announcement {
    margin-block: 0.75rem;
    padding: 1rem;
