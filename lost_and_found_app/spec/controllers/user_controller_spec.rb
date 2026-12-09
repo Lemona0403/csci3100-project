@@ -42,6 +42,19 @@ RSpec.describe UsersController, type: :controller do
       expect(response).to redirect_to(general)
     end
 
+    it "updates profile fields when password inputs are left blank" do
+      general = create(:user, :general)
+      sign_in general
+
+      patch :update, params: {
+        id: general.id,
+        user: { name: "Updated name", password: "", password_confirmation: "" }
+      }
+
+      expect(general.reload.name).to eq("Updated name")
+      expect(response).to redirect_to(general)
+    end
+
     it "restricts user from editing another user" do
       user1 = create(:user, :general)
       user2 = create(:user, :general)

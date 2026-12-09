@@ -40,6 +40,10 @@ class UsersController < ApplicationController
   # PATCH/PUT /users/1 or /users/1.json
   def update
     attributes = user_params
+    if attributes[:password].blank?
+      attributes.delete(:password)
+      attributes.delete(:password_confirmation)
+    end
     current_password_valid = attributes[:password].blank? ||
       current_user.valid_password?(params.dig(:user, :current_password).to_s)
 

@@ -63,3 +63,13 @@ Feature: Access limit
     When I try to view "Sports Towel"
     Then I should be redirected to the items page
     And I should see wrong facility
+
+  Scenario: Invalid item start date filters return an error instead of all items
+    Given I am logged in as "user1@example.com"
+    When I search items with a malformed start date
+    Then I should see "Enter a valid start date."
+
+  Scenario: Reversed item date ranges return an error instead of all items
+    Given I am logged in as "user1@example.com"
+    When I search items with a reversed date range
+    Then I should see "Start date must be on or before end date."

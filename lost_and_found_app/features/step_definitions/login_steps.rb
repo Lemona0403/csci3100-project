@@ -20,6 +20,17 @@ When (/^I try to visit account of "(.*)"$/) do |email|
   visit user_path(user)
 end
 
+When (/^I update account name for "(.*)" to "(.*)"$/) do |email, name|
+  user = User.find_by!(email: email)
+  visit edit_user_path(user)
+  fill_in "Name", with: name
+  click_button "Update User"
+end
+
+Then (/^user "(.*)" should have name "(.*)"$/) do |email, name|
+  expect(User.find_by!(email: email).name).to eq(name)
+end
+
 Then (/^I should be redirected to the home page$/) do
   expect(page).to have_current_path(root_path)
 end

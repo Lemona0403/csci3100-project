@@ -180,6 +180,26 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "admin cannot access the new item form or create items" do
+    sign_out :user
+    sign_in users(:admin)
+
+    get new_item_url
+    assert_redirected_to root_url
+
+    assert_no_difference("Item.count") do
+      post items_url, params: {
+        item: {
+          category: "clothing",
+          date_found: Time.current,
+          description: "Admin-created item",
+          title: "Admin-created item"
+        }
+      }
+    end
+    assert_redirected_to root_url
+  end
+
   test "should create item" do
     assert_difference("Item.count") do
       post items_url, params: { item: { category: @item.category, date_found: @item.date_found, description: @item.description, title: @item.title } }

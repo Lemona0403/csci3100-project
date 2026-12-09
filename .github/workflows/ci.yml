@@ -30,6 +30,12 @@ jobs:
           bundle exec rails db:create RAILS_ENV=test
           bundle exec rails db:schema:load RAILS_ENV=test
 
+      - name: Run Rails tests
+        run: bundle exec rails test
+
+      - name: Run system tests
+        run: xvfb-run -a bundle exec rails test:system
+
       - name: Run rspec
         run: bundle exec rspec
 

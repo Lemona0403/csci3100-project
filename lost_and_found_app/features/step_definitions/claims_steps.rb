@@ -96,6 +96,20 @@ When (/^I visit the claims page$/) do
   visit claims_path
 end
 
+When (/^I search claims with a malformed start date$/) do
+  visit claims_path(submitted_from: "not-a-date")
+end
+
+When (/^I search claims with a reversed date range$/) do
+  visit claims_path(submitted_from: "2026-03-12", submitted_to: "2026-03-10")
+end
+
+When (/^I submit an incomplete claim for "(.*)"$/) do |title|
+  item = Item.find_by!(title: title)
+  visit new_item_claim_path(item)
+  click_button "Create Claim"
+end
+
 When (/^I filter claims by "(pending|approved|rejected)"$/) do |status|
   select status.humanize, from: "Status"
   click_button "Search"

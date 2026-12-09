@@ -96,19 +96,19 @@ bundle exec rspec
 
 Latest local verification:
 
-- Rails Minitest: **76 runs, 307 assertions, 0 failures**.
-- Rails system tests: **33 runs, 115 assertions, 0 failures**.
-- Cucumber: **23 scenarios, 263 steps, 0 failures**.
-- RSpec: **50 examples, 0 failures**.
+- Rails Minitest: **89 runs, 369 assertions, 0 failures**.
+- Rails system tests: **35 runs, 124 assertions, 0 failures**.
+- Cucumber: **38 scenarios, 410 steps, 0 failures**.
+- RSpec: **55 examples, 0 failures**.
 
-RSpec and Cucumber clear application data from the shared test database before their suites start, so existing Minitest fixture data cannot affect the one-administrator validation. SimpleCov coverage is **81.68% for RSpec alone (388/475 lines)** and **75.36% for Cucumber alone (358/475 lines)**; The merged coverage for both is **86.10% (409/475 lines)**. For an isolated RSpec result, run from `lost_and_found_app`:
+RSpec and Cucumber clear application data from the shared test database before their suites start, so existing Minitest fixture data cannot affect the one-administrator validation. SimpleCov coverage is **83.23% for RSpec alone (412/495 lines)** and **83.83% for Cucumber alone (415/495 lines)**. Both suites share `coverage/.resultset.json`, so clear that file before each run to measure them separately. Run these commands from `lost_and_found_app`:
 
 ```sh
 rm -f coverage/.resultset.json coverage/.resultset.json.lock
 bundle exec rspec
 ```
 
-For an isolated Cucumber result, clear the result file before running:
+For isolated Cucumber coverage, clear the result file before running:
 
 ```sh
 rm -f coverage/.resultset.json coverage/.resultset.json.lock
@@ -117,7 +117,7 @@ bundle exec cucumber
 
 The HTML report is generated at `lost_and_found_app/coverage/index.html`.
 
-**CI:** https://github.com/Lemona0403/csci3100-project/actions/workflows/ci.yml
+**CI:** [GitHub Actions workflow](https://github.com/Lemona0403/csci3100-project/actions/workflows/ci.yml) runs Rails Minitest, system tests, RSpec, and Cucumber.
 
 ### TDD/BDD example
 

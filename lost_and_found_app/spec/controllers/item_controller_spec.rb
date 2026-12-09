@@ -45,6 +45,18 @@ RSpec.describe ItemsController, type: :controller do
       expect(assigns(:items)).not_to include(usb)
     end
 
+    it "filters items by a valid date-found range" do
+      matching = create(:item, title: "Matching", date_found: Time.zone.local(2026, 1, 10, 12))
+      outside_range = create(:item, title: "Outside", date_found: Time.zone.local(2026, 1, 11, 12))
+
+      sign_in create(:user, :general)
+      get :index, params: { date_from: "2026-01-10", date_to: "2026-01-10" }
+
+      expect(response).to have_http_status(:ok)
+      expect(assigns(:items)).to include(matching)
+      expect(assigns(:items)).not_to include(outside_range)
+    end
+
     it "assigns only items under same facility for staff" do
       lib = create(:facility)
       sport = create(:facility)

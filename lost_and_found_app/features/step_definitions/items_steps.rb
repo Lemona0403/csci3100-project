@@ -20,6 +20,14 @@ When (/^I search items with "(.*)"$/) do |query|
   click_button "Search"
 end
 
+When (/^I search items with a malformed start date$/) do
+  visit items_path(date_from: "not-a-date")
+end
+
+When (/^I search items with a reversed date range$/) do
+  visit items_path(date_from: "2026-03-12", date_to: "2026-03-10")
+end
+
 When (/^I create item "(.*)" at my facility$/) do |title|
   visit new_item_path
   fill_in "Title", with: title
@@ -27,6 +35,24 @@ When (/^I create item "(.*)" at my facility$/) do |title|
   select "Others", from: "Category"
   fill_in "Date found", with: "2026-01-01 00:00"
   click_button "Create Item"
+end
+
+When (/^I update item "(.*)" description to "(.*)"$/) do |title, description|
+  item = Item.find_by!(title: title)
+  visit edit_item_path(item)
+  fill_in "Description", with: description
+  click_button "Update Item"
+end
+
+When (/^I clear the title for item "(.*)"$/) do |title|
+  item = Item.find_by!(title: title)
+  visit edit_item_path(item)
+  fill_in "Title", with: ""
+  click_button "Update Item"
+end
+
+Then (/^item "(.*)" should have description "(.*)"$/) do |title, description|
+  expect(Item.find_by!(title: title).description).to eq(description)
 end
 
 Then (/^item "(.*)" should have status "(.*)"$/) do |title, status|

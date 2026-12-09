@@ -24,3 +24,13 @@ Feature: Simple action of general users and staff
     When I create item "New item" at my facility
     Then I should see item "New item"
     And item "New item" should have status "available"
+
+  Scenario: Staff can update an item's description
+    Given I am logged in as "staff.ulib@example.com"
+    When I update item "Yellow Cap" description to "Updated item description"
+    Then item "Yellow Cap" should have description "Updated item description"
+
+  Scenario: Staff receive validation errors for an invalid item update
+    Given I am logged in as "staff.ulib@example.com"
+    When I clear the title for item "Yellow Cap"
+    Then I should see "Title can't be blank"

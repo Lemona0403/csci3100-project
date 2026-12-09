@@ -118,4 +118,11 @@ class ItemsTest < ApplicationSystemTestCase
     assert_text "Item was successfully destroyed"
     assert_not Item.exists?(@item.id)
   end
+
+  test "admin cannot see the new item link" do
+    sign_in_as(users(:admin))
+    visit items_url
+
+    assert_no_link "New item"
+  end
 end

@@ -71,3 +71,24 @@ Feature: How claim status is changed together with item status
     Then I should see claim status "rejected"
     And the claim for "Blue Hoodie" should have status "rejected"
     And item "Blue Hoodie" should have status "available"
+
+  Scenario: Invalid claim date filters return an error instead of all claims
+    Given I am logged in as "user1@example.com"
+    When I search claims with a malformed start date
+    Then I should see "Enter a valid submitted start date."
+
+  Scenario: Reversed claim date ranges return an error instead of all claims
+    Given I am logged in as "user1@example.com"
+    When I search claims with a reversed date range
+    Then I should see "Submitted start date must be on or before end date."
+
+  Scenario: Invalid claims are rejected without changing item status
+    Given I am logged in as "user1@example.com"
+    When I submit an incomplete claim for "Blue Hoodie"
+    Then I should see "Contact info can't be blank"
+    And item "Blue Hoodie" should have status "available"
+
+  Scenario: User can update their account name
+    Given I am logged in as "user1@example.com"
+    When I update account name for "user1@example.com" to "Updated User Name"
+    Then user "user1@example.com" should have name "Updated User Name"
